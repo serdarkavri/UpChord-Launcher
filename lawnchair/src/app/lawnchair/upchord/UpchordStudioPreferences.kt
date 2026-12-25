@@ -241,6 +241,66 @@ fun UpchordStudioPreferences(modifier: Modifier = Modifier) {
         }
 
         PreferenceGroup(heading = stringResource(R.string.upchord_design_section)) {
+            UpchordToggleRow(
+                title = stringResource(R.string.upchord_hide_dock_title),
+                subtitle = stringResource(R.string.upchord_hide_dock_desc),
+                checked = settings.hideLawnchairDock,
+                onCheckedChange = prefs::setHideLawnchairDock,
+            )
+
+            UpchordToggleRow(
+                title = stringResource(R.string.upchord_hide_smartspace_title),
+                subtitle = stringResource(R.string.upchord_hide_smartspace_desc),
+                checked = settings.hideLawnchairSmartspace,
+                onCheckedChange = prefs::setHideLawnchairSmartspace,
+            )
+
+            UpchordToggleRow(
+                title = stringResource(R.string.upchord_drawer_list_mode_title),
+                subtitle = stringResource(R.string.upchord_drawer_list_mode_desc),
+                checked = settings.drawerListMode,
+                onCheckedChange = prefs::setDrawerListMode,
+            )
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.upchord_font_style_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                ) {
+                    FilterChip(
+                        selected = settings.fontStyle == UpchordSettings.FONT_UPCHORD_EDITORIAL,
+                        onClick = { prefs.setFontStyle(UpchordSettings.FONT_UPCHORD_EDITORIAL) },
+                        label = { Text(stringResource(R.string.upchord_font_editorial)) },
+                    )
+                    FilterChip(
+                        selected = settings.fontStyle == UpchordSettings.FONT_EDITORIAL_SERIF,
+                        onClick = { prefs.setFontStyle(UpchordSettings.FONT_EDITORIAL_SERIF) },
+                        label = { Text(stringResource(R.string.upchord_font_serif)) },
+                    )
+                    FilterChip(
+                        selected = settings.fontStyle == UpchordSettings.FONT_TECHNO_MONO,
+                        onClick = { prefs.setFontStyle(UpchordSettings.FONT_TECHNO_MONO) },
+                        label = { Text(stringResource(R.string.upchord_font_mono)) },
+                    )
+                    FilterChip(
+                        selected = settings.fontStyle == UpchordSettings.FONT_M3E_EXPRESSIVE,
+                        onClick = { prefs.setFontStyle(UpchordSettings.FONT_M3E_EXPRESSIVE) },
+                        label = { Text(stringResource(R.string.upchord_font_m3e)) },
+                    )
+                }
+            }
+
             Column(
                 modifier = Modifier
                     .fillMaxWidth()

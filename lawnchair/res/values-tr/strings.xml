@@ -94,4 +94,18 @@
     <string name="upchord_action_hide">Çekmeceden Gizle</string>
     <string name="upchord_action_unhide">Gizlemeyi Kaldır</string>
     <string name="upchord_action_app_info">Uygulama Bilgisi</string>
+    <string name="upchord_hide_dock_title">Saf UpChord Modu (Alt Dock Gizle)</string>
+    <string name="upchord_hide_dock_desc">Lawnchair alt uygulama alanını ve arama çubuğunu gizler; tüm kontroller üst Liquid Glass kapsülünde toplanır</string>
+    <string name="upchord_hide_smartspace_title">Varsayılan Smartspace Yazısını Gizle</string>
+    <string name="upchord_hide_smartspace_desc">Üstteki Lawnchair Smartspace yazısını gizleyerek temiz UpChord görünümü sunar</string>
+    <string name="upchord_drawer_list_mode_title">UpChord Editoryal Liste Çekmecesi</string>
+    <string name="upchord_drawer_list_mode_desc">Uygulamaları klasik ızgara yerine UpChord tarzı büyük kartlar ve liste tasarımıyla gösterir</string>
+    <string name="upchord_font_style_title">Yazı Tipi Stili</string>
+    <string name="upchord_font_editorial">UpChord Editoryal</string>
+    <string name="upchord_font_serif">Editoryal Serif</string>
+    <string name="upchord_font_mono">Tekno Mono</string>
+    <string name="upchord_font_m3e">M3E+ Ekspresif</string>
+    <string name="upchord_drawer_top_picks">Senin İçin Öne Çıkanlar</string>
+    <string name="upchord_drawer_all_section">Tüm Uygulamalar</string>
+    <string name="upchord_drawer_recent_section">Son Kurulanlar</string>
 </resources>

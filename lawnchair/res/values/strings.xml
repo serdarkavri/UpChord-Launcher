@@ -1188,4 +1188,18 @@
     <string name="upchord_action_hide">Hide from Drawer</string>
     <string name="upchord_action_unhide">Unhide App</string>
     <string name="upchord_action_app_info">App Info</string>
+    <string name="upchord_hide_dock_title">Pure UpChord Mode (Hide Bottom Dock)</string>
+    <string name="upchord_hide_dock_desc">Remove stock Lawnchair bottom dock and search bar so all controls live in the top Liquid Glass capsule</string>
+    <string name="upchord_hide_smartspace_title">Hide Stock Smartspace</string>
+    <string name="upchord_hide_smartspace_desc">Hide Lawnchair Smartspace text at the top for a clean UpChord layout</string>
+    <string name="upchord_drawer_list_mode_title">UpChord Editorial List Drawer</string>
+    <string name="upchord_drawer_list_mode_desc">Display apps in UpChord\'s editorial list layout with hero cards instead of a classic grid</string>
+    <string name="upchord_font_style_title">Typography Style</string>
+    <string name="upchord_font_editorial">UpChord Editorial</string>
+    <string name="upchord_font_serif">Editorial Serif</string>
+    <string name="upchord_font_mono">Techno Mono</string>
+    <string name="upchord_font_m3e">M3E+ Expressive</string>
+    <string name="upchord_drawer_top_picks">Top Picks for You</string>
+    <string name="upchord_drawer_all_section">All Applications</string>
+    <string name="upchord_drawer_recent_section">Recently Installed</string>
 </resources>

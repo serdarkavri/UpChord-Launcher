@@ -23,29 +23,40 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+data class UpchordTypographySet(
+    val displayTitle: TextStyle,
+    val sectionTitle: TextStyle,
+    val itemTitle: TextStyle,
+    val chipLabel: TextStyle,
+    val appLabel: TextStyle,
+    val caption: TextStyle,
+    val microBadge: TextStyle,
+)
+
 object UpchordDesignTokens {
     val AccentRed = Color(0xFFFA2D48)
+    val AccentMint = Color(0xFF2ED39A)
     val AccentCrimson = Color(0xFFFF375F)
     val AccentIndigo = Color(0xFF7B9CFF)
-    val GlassDarkBase = Color(0xFF121218)
+    val GlassDarkBase = Color(0xFF101316)
     val GlassLightBase = Color(0xFFF6F6FA)
-    val ObsidianBase = Color(0xFF07070A)
+    val ObsidianBase = Color(0xFF07090B)
+    val DeepEmeraldCanvas = Color(0xFF0B1410)
 
-    // Material 3 Expressive (M3E+) Typography Tokens
     val DisplayTitleStyle = TextStyle(
         fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.ExtraBold,
-        fontSize = 26.sp,
-        lineHeight = 30.sp,
-        letterSpacing = (-0.6).sp,
+        fontWeight = FontWeight.Black,
+        fontSize = 28.sp,
+        lineHeight = 32.sp,
+        letterSpacing = (-0.9).sp,
     )
 
     val SectionTitleStyle = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Bold,
-        fontSize = 14.sp,
-        lineHeight = 18.sp,
-        letterSpacing = (-0.15).sp,
+        fontSize = 15.sp,
+        lineHeight = 19.sp,
+        letterSpacing = (-0.25).sp,
     )
 
     val ChipLabelStyle = TextStyle(
@@ -53,7 +64,7 @@ object UpchordDesignTokens {
         fontWeight = FontWeight.SemiBold,
         fontSize = 12.sp,
         lineHeight = 16.sp,
-        letterSpacing = 0.15.sp,
+        letterSpacing = 0.2.sp,
     )
 
     val AppLabelStyle = TextStyle(
@@ -69,35 +80,103 @@ object UpchordDesignTokens {
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 16.sp,
-        letterSpacing = 0.1.sp,
+        letterSpacing = 0.15.sp,
     )
+
+    fun typographyFor(fontStyle: Int): UpchordTypographySet {
+        val family = when (fontStyle) {
+            UpchordSettings.FONT_EDITORIAL_SERIF -> FontFamily.Serif
+            UpchordSettings.FONT_TECHNO_MONO -> FontFamily.Monospace
+            else -> FontFamily.SansSerif
+        }
+        val titleTracking = when (fontStyle) {
+            UpchordSettings.FONT_M3E_EXPRESSIVE -> (-0.3).sp
+            UpchordSettings.FONT_TECHNO_MONO -> (-0.5).sp
+            else -> (-0.9).sp
+        }
+        val badgeTracking = when (fontStyle) {
+            UpchordSettings.FONT_TECHNO_MONO -> 1.4.sp
+            else -> 0.9.sp
+        }
+        return UpchordTypographySet(
+            displayTitle = TextStyle(
+                fontFamily = family,
+                fontWeight = FontWeight.Black,
+                fontSize = if (fontStyle == UpchordSettings.FONT_TECHNO_MONO) 24.sp else 28.sp,
+                lineHeight = 32.sp,
+                letterSpacing = titleTracking,
+            ),
+            sectionTitle = TextStyle(
+                fontFamily = family,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 16.sp,
+                lineHeight = 20.sp,
+                letterSpacing = (-0.3).sp,
+            ),
+            itemTitle = TextStyle(
+                fontFamily = family,
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp,
+                lineHeight = 19.sp,
+                letterSpacing = (-0.15).sp,
+            ),
+            chipLabel = TextStyle(
+                fontFamily = family,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 12.sp,
+                lineHeight = 15.sp,
+                letterSpacing = 0.2.sp,
+            ),
+            appLabel = TextStyle(
+                fontFamily = family,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 11.sp,
+                lineHeight = 14.sp,
+                letterSpacing = 0.1.sp,
+            ),
+            caption = TextStyle(
+                fontFamily = family,
+                fontWeight = FontWeight.Normal,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                letterSpacing = 0.15.sp,
+            ),
+            microBadge = TextStyle(
+                fontFamily = family,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 10.sp,
+                lineHeight = 12.sp,
+                letterSpacing = badgeTracking,
+            ),
+        )
+    }
 
     fun resolveAccentColor(preset: Int, albumColor: Color): Color = when (preset) {
         UpchordSettings.THEME_OBSIDIAN_PRO -> AccentIndigo
         UpchordSettings.THEME_UPCHORD_CRIMSON -> AccentCrimson
         UpchordSettings.THEME_ADAPTIVE_ALBUM -> albumColor
-        else -> AccentRed
+        else -> AccentMint
     }
 }
 
 fun Modifier.upchordLiquidGlass(
     shape: Shape,
     isDark: Boolean = true,
-    opacity: Float = 0.78f,
+    opacity: Float = 0.76f,
     tintColor: Color? = null,
 ): Modifier {
     val baseColor = when {
-        tintColor != null -> tintColor.copy(alpha = (opacity * 0.76f).coerceIn(0.25f, 0.90f))
-        isDark -> UpchordDesignTokens.GlassDarkBase.copy(alpha = opacity.coerceIn(0.25f, 0.95f))
+        tintColor != null -> tintColor.copy(alpha = (opacity * 0.72f).coerceIn(0.24f, 0.88f))
+        isDark -> UpchordDesignTokens.GlassDarkBase.copy(alpha = opacity.coerceIn(0.28f, 0.94f))
         else -> UpchordDesignTokens.GlassLightBase.copy(alpha = opacity.coerceIn(0.35f, 0.96f))
     }
 
     val specularBrush = if (isDark) {
         Brush.verticalGradient(
             colors = listOf(
-                Color.White.copy(alpha = 0.34f),
-                Color.White.copy(alpha = 0.08f),
-                Color.White.copy(alpha = 0.16f),
+                Color.White.copy(alpha = 0.36f),
+                Color.White.copy(alpha = 0.09f),
+                Color.White.copy(alpha = 0.18f),
             ),
         )
     } else {
@@ -117,7 +196,32 @@ fun Modifier.upchordLiquidGlass(
 }
 
 /**
- * iOS 27 Liquid Glass floating capsule backdrop for the Hotseat dock.
+ * Frosted luminous glass highlight bubble used on active UpChord GlassNavBar tabs.
+ */
+fun Modifier.upchordGlassBubble(shape: Shape): Modifier = this
+    .clip(shape)
+    .background(
+        Brush.verticalGradient(
+            colors = listOf(
+                Color.White.copy(alpha = 0.24f),
+                Color.White.copy(alpha = 0.12f),
+            ),
+        ),
+        shape,
+    )
+    .border(
+        width = 0.9.dp,
+        brush = Brush.verticalGradient(
+            colors = listOf(
+                Color.White.copy(alpha = 0.42f),
+                Color.White.copy(alpha = 0.12f),
+            ),
+        ),
+        shape = shape,
+    )
+
+/**
+ * iOS 27 Liquid Glass floating capsule backdrop for the Hotseat dock (when enabled).
  */
 class UpchordDockDrawable(
     context: Context,
