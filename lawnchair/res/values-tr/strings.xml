@@ -44,7 +44,7 @@
     <string name="upchord_ambient_glow_desc">Müzik çalarken Dinamik Ada arkasında kapak renginde yumuşak ışık</string>
     <string name="upchord_media_bridge_section">UpChord Canlı Medya Köprüsü</string>
     <string name="upchord_media_access_granted">Bildirim erişimi etkin — canlı UpChord ve medya kontrolleri hazır.</string>
-    <string name="upchord_media_access_needed">UpChord Dinamik Ada'nın albüm kapağı ve kontrolleri gösterebilmesi için bildirim erişimini açın.</string>
+    <string name="upchord_media_access_needed">UpChord Dinamik Ada\'nın albüm kapağı ve kontrolleri gösterebilmesi için bildirim erişimini açın.</string>
     <string name="upchord_grant_media_access">Bildirim Erişimini Aç</string>
-    <string name="upchord_open_music_app">UpChord'u Aç</string>
+    <string name="upchord_open_music_app">UpChord\'u Aç</string>
 </resources>
