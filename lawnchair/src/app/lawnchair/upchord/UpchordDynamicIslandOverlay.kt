@@ -96,7 +96,7 @@ fun UpchordDynamicIslandHost(
         modifier = modifier
             .fillMaxWidth()
             .statusBarsPadding()
-            .padding(top = 6.dp, start = 16.dp, end = 16.dp),
+            .padding(top = settings.dynamicIslandTopOffsetDp.dp, start = 16.dp, end = 16.dp),
         contentAlignment = Alignment.TopCenter,
     ) {
         AnimatedVisibility(
@@ -141,7 +141,7 @@ private fun UpchordDynamicIslandPill(
     onOpenPlayer: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val accent = Color(media.dominantColor)
+    val accent = UpchordDesignTokens.resolveAccentColor(settings.expressiveThemePreset, Color(media.dominantColor))
     val cornerRadius by animateDpAsState(
         targetValue = if (expanded) 30.dp else 22.dp,
         animationSpec = spring(

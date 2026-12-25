@@ -13,7 +13,15 @@ data class UpchordSettings(
     val dynamicIslandEnabled: Boolean = true,
     val dynamicIslandVisibility: Int = VISIBILITY_WHEN_PLAYING,
     val dynamicIslandStyle: Int = STYLE_LIQUID_GLASS,
+    val dynamicIslandTopOffsetDp: Int = 6,
     val ambientGlowEnabled: Boolean = true,
+    val glassNavBarEnabled: Boolean = true,
+    val glassNavBarBottomOffsetDp: Int = 10,
+    val expressiveThemePreset: Int = THEME_M3E_LIQUID_GLASS,
+    val drawerColumns: Int = 4,
+    val pinnedAppPackages: Set<String> = emptySet(),
+    val hiddenAppPackages: Set<String> = emptySet(),
+    val showHiddenApps: Boolean = false,
 ) {
     companion object {
         const val VISIBILITY_ALWAYS = 0
@@ -23,6 +31,11 @@ data class UpchordSettings(
         const val STYLE_LIQUID_GLASS = 0
         const val STYLE_OBSIDIAN = 1
         const val STYLE_ADAPTIVE_ALBUM = 2
+
+        const val THEME_M3E_LIQUID_GLASS = 0
+        const val THEME_OBSIDIAN_PRO = 1
+        const val THEME_UPCHORD_CRIMSON = 2
+        const val THEME_ADAPTIVE_ALBUM = 3
     }
 }
 
@@ -47,7 +60,18 @@ class UpchordPrefs private constructor(context: Context) {
             KEY_ISLAND_STYLE,
             UpchordSettings.STYLE_LIQUID_GLASS,
         ).coerceIn(0, 2),
+        dynamicIslandTopOffsetDp = prefs.getInt(KEY_ISLAND_TOP_OFFSET_DP, 6).coerceIn(0, 48),
         ambientGlowEnabled = prefs.getBoolean(KEY_AMBIENT_GLOW, true),
+        glassNavBarEnabled = prefs.getBoolean(KEY_NAV_BAR_ENABLED, true),
+        glassNavBarBottomOffsetDp = prefs.getInt(KEY_NAV_BAR_BOTTOM_DP, 10).coerceIn(0, 64),
+        expressiveThemePreset = prefs.getInt(
+            KEY_THEME_PRESET,
+            UpchordSettings.THEME_M3E_LIQUID_GLASS,
+        ).coerceIn(0, 3),
+        drawerColumns = prefs.getInt(KEY_DRAWER_COLUMNS, 4).coerceIn(4, 5),
+        pinnedAppPackages = prefs.getStringSet(KEY_PINNED_APPS, emptySet()).orEmpty().toSet(),
+        hiddenAppPackages = prefs.getStringSet(KEY_HIDDEN_APPS, emptySet()).orEmpty().toSet(),
+        showHiddenApps = prefs.getBoolean(KEY_SHOW_HIDDEN_APPS, false),
     )
 
     private fun update(block: (UpchordSettings) -> UpchordSettings) {
@@ -59,7 +83,15 @@ class UpchordPrefs private constructor(context: Context) {
             .putBoolean(KEY_ISLAND_ENABLED, updated.dynamicIslandEnabled)
             .putInt(KEY_ISLAND_VISIBILITY, updated.dynamicIslandVisibility)
             .putInt(KEY_ISLAND_STYLE, updated.dynamicIslandStyle)
+            .putInt(KEY_ISLAND_TOP_OFFSET_DP, updated.dynamicIslandTopOffsetDp)
             .putBoolean(KEY_AMBIENT_GLOW, updated.ambientGlowEnabled)
+            .putBoolean(KEY_NAV_BAR_ENABLED, updated.glassNavBarEnabled)
+            .putInt(KEY_NAV_BAR_BOTTOM_DP, updated.glassNavBarBottomOffsetDp)
+            .putInt(KEY_THEME_PRESET, updated.expressiveThemePreset)
+            .putInt(KEY_DRAWER_COLUMNS, updated.drawerColumns)
+            .putStringSet(KEY_PINNED_APPS, updated.pinnedAppPackages.toSet())
+            .putStringSet(KEY_HIDDEN_APPS, updated.hiddenAppPackages.toSet())
+            .putBoolean(KEY_SHOW_HIDDEN_APPS, updated.showHiddenApps)
             .apply()
         _settings.value = updated
     }
@@ -84,17 +116,60 @@ class UpchordPrefs private constructor(context: Context) {
         it.copy(dynamicIslandStyle = style.coerceIn(0, 2))
     }
 
+    fun setDynamicIslandTopOffsetDp(offsetDp: Int) = update {
+        it.copy(dynamicIslandTopOffsetDp = offsetDp.coerceIn(0, 48))
+    }
+
     fun setAmbientGlowEnabled(enabled: Boolean) = update { it.copy(ambientGlowEnabled = enabled) }
 
-    fun applyIos27Preset() = update {
-        UpchordSettings(
+    fun setGlassNavBarEnabled(enabled: Boolean) = update { it.copy(glassNavBarEnabled = enabled) }
+
+    fun setGlassNavBarBottomOffsetDp(offsetDp: Int) = update {
+        it.copy(glassNavBarBottomOffsetDp = offsetDp.coerceIn(0, 64))
+    }
+
+    fun setExpressiveThemePreset(preset: Int) = update {
+        it.copy(expressiveThemePreset = preset.coerceIn(0, 3))
+    }
+
+    fun setDrawerColumns(columns: Int) = update {
+        it.copy(drawerColumns = columns.coerceIn(4, 5))
+    }
+
+    fun togglePinnedApp(packageName: String) = update { current ->
+        val next = current.pinnedAppPackages.toMutableSet()
+        if (!next.add(packageName)) {
+            next.remove(packageName)
+        }
+        current.copy(pinnedAppPackages = next)
+    }
+
+    fun toggleHiddenApp(packageName: String) = update { current ->
+        val next = current.hiddenAppPackages.toMutableSet()
+        if (!next.add(packageName)) {
+            next.remove(packageName)
+        }
+        current.copy(hiddenAppPackages = next)
+    }
+
+    fun setShowHiddenApps(show: Boolean) = update { it.copy(showHiddenApps = show) }
+
+    fun clearHiddenApps() = update { it.copy(hiddenAppPackages = emptySet(), showHiddenApps = false) }
+
+    fun applyIos27Preset() = update { current ->
+        current.copy(
             liquidGlassDockEnabled = true,
             liquidGlassDockOpacity = 0.72f,
             liquidGlassDockCornerDp = 28,
             dynamicIslandEnabled = true,
             dynamicIslandVisibility = UpchordSettings.VISIBILITY_ALWAYS,
             dynamicIslandStyle = UpchordSettings.STYLE_LIQUID_GLASS,
+            dynamicIslandTopOffsetDp = 6,
             ambientGlowEnabled = true,
+            glassNavBarEnabled = true,
+            glassNavBarBottomOffsetDp = 10,
+            expressiveThemePreset = UpchordSettings.THEME_M3E_LIQUID_GLASS,
+            drawerColumns = 4,
         )
     }
 
@@ -106,7 +181,15 @@ class UpchordPrefs private constructor(context: Context) {
         private const val KEY_ISLAND_ENABLED = "upchord_island_enabled"
         private const val KEY_ISLAND_VISIBILITY = "upchord_island_visibility"
         private const val KEY_ISLAND_STYLE = "upchord_island_style"
+        private const val KEY_ISLAND_TOP_OFFSET_DP = "upchord_island_top_offset_dp"
         private const val KEY_AMBIENT_GLOW = "upchord_ambient_glow"
+        private const val KEY_NAV_BAR_ENABLED = "upchord_nav_bar_enabled"
+        private const val KEY_NAV_BAR_BOTTOM_DP = "upchord_nav_bar_bottom_dp"
+        private const val KEY_THEME_PRESET = "upchord_theme_preset"
+        private const val KEY_DRAWER_COLUMNS = "upchord_drawer_columns"
+        private const val KEY_PINNED_APPS = "upchord_pinned_apps"
+        private const val KEY_HIDDEN_APPS = "upchord_hidden_apps"
+        private const val KEY_SHOW_HIDDEN_APPS = "upchord_show_hidden_apps"
 
         @Volatile
         private var instance: UpchordPrefs? = null

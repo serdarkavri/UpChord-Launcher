@@ -8,6 +8,8 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.lifecycleScope
 import app.lawnchair.LawnchairLauncher
+import app.lawnchair.ui.preferences.PreferenceActivity
+import app.lawnchair.ui.preferences.navigation.UpchordStudio
 import com.android.launcher3.LauncherState
 import com.android.launcher3.statemanager.StateManager
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,8 +17,9 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
 /**
- * Coordinates UpChord Launcher's iOS 27 Liquid Glass dock backdrop and
- * Dynamic Island media overlay inside [LawnchairLauncher].
+ * Coordinates UpChord Launcher's Liquid Glass dock backdrop, Dynamic Island
+ * media overlay, and UpChord GlassNavBar / App Drawer / Spotlight / Hub shell
+ * inside [LawnchairLauncher].
  */
 class UpchordLauncherController(
     private val launcher: LawnchairLauncher,
@@ -25,6 +28,7 @@ class UpchordLauncherController(
     private val mediaBridge = UpchordMediaBridge(launcher)
     private val isHomeState = MutableStateFlow(true)
     private var islandOverlay: ComposeView? = null
+    private var experienceOverlay: ComposeView? = null
 
     private val stateListener = object : StateManager.StateListener<LauncherState> {
         override fun onStateTransitionStart(toState: LauncherState) {
@@ -40,6 +44,7 @@ class UpchordLauncherController(
         launcher.stateManager.addStateListener(stateListener)
         mediaBridge.start()
         attachDynamicIslandOverlay()
+        attachExperienceOverlay()
 
         prefs.settings
             .onEach { settings ->
@@ -61,6 +66,10 @@ class UpchordLauncherController(
             (view.parent as? ViewGroup)?.removeView(view)
         }
         islandOverlay = null
+        experienceOverlay?.let { view ->
+            (view.parent as? ViewGroup)?.removeView(view)
+        }
+        experienceOverlay = null
     }
 
     private fun attachDynamicIslandOverlay() {
@@ -90,6 +99,42 @@ class UpchordLauncherController(
         )
         dragLayer.addView(composeView, params)
         islandOverlay = composeView
+    }
+
+    private fun attachExperienceOverlay() {
+        val dragLayer = launcher.dragLayer ?: return
+        if (experienceOverlay != null) return
+
+        val composeView = ComposeView(launcher).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            elevation = 22f
+            setContent {
+                UpchordExperienceHost(
+                    prefs = prefs,
+                    mediaStateFlow = mediaBridge.state,
+                    isHomeStateFlow = isHomeState,
+                    onTogglePlayPause = mediaBridge::togglePlayPause,
+                    onSkipPrevious = mediaBridge::skipPrevious,
+                    onSkipNext = mediaBridge::skipNext,
+                    onOpenUpchord = { mediaBridge.openPlayerApp(launcher) },
+                    onOpenStudio = {
+                        runCatching {
+                            launcher.startActivity(
+                                PreferenceActivity.createIntent(launcher, UpchordStudio),
+                            )
+                        }
+                    },
+                )
+            }
+        }
+
+        val params = FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL,
+        )
+        dragLayer.addView(composeView, params)
+        experienceOverlay = composeView
     }
 
     private fun applyLiquidGlassDock(settings: UpchordSettings) {

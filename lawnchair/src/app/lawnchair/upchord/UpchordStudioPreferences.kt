@@ -2,6 +2,7 @@ package app.lawnchair.upchord
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -227,6 +229,97 @@ fun UpchordStudioPreferences(modifier: Modifier = Modifier) {
                     checked = settings.ambientGlowEnabled,
                     onCheckedChange = prefs::setAmbientGlowEnabled,
                 )
+
+                UpchordSliderRow(
+                    title = stringResource(R.string.upchord_island_top_offset_title),
+                    valueLabel = "${settings.dynamicIslandTopOffsetDp} dp",
+                    value = settings.dynamicIslandTopOffsetDp.toFloat(),
+                    valueRange = 0f..48f,
+                    onValueChange = { prefs.setDynamicIslandTopOffsetDp(it.roundToInt()) },
+                )
+            }
+        }
+
+        PreferenceGroup(heading = stringResource(R.string.upchord_design_section)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.upchord_m3e_style_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                ) {
+                    FilterChip(
+                        selected = settings.expressiveThemePreset == UpchordSettings.THEME_M3E_LIQUID_GLASS,
+                        onClick = { prefs.setExpressiveThemePreset(UpchordSettings.THEME_M3E_LIQUID_GLASS) },
+                        label = { Text(stringResource(R.string.upchord_theme_m3e_glass)) },
+                    )
+                    FilterChip(
+                        selected = settings.expressiveThemePreset == UpchordSettings.THEME_OBSIDIAN_PRO,
+                        onClick = { prefs.setExpressiveThemePreset(UpchordSettings.THEME_OBSIDIAN_PRO) },
+                        label = { Text(stringResource(R.string.upchord_theme_obsidian)) },
+                    )
+                    FilterChip(
+                        selected = settings.expressiveThemePreset == UpchordSettings.THEME_UPCHORD_CRIMSON,
+                        onClick = { prefs.setExpressiveThemePreset(UpchordSettings.THEME_UPCHORD_CRIMSON) },
+                        label = { Text(stringResource(R.string.upchord_theme_crimson)) },
+                    )
+                    FilterChip(
+                        selected = settings.expressiveThemePreset == UpchordSettings.THEME_ADAPTIVE_ALBUM,
+                        onClick = { prefs.setExpressiveThemePreset(UpchordSettings.THEME_ADAPTIVE_ALBUM) },
+                        label = { Text(stringResource(R.string.upchord_theme_adaptive)) },
+                    )
+                }
+            }
+
+            UpchordToggleRow(
+                title = stringResource(R.string.upchord_navbar_enable_title),
+                subtitle = stringResource(R.string.upchord_navbar_enable_desc),
+                checked = settings.glassNavBarEnabled,
+                onCheckedChange = prefs::setGlassNavBarEnabled,
+            )
+
+            if (settings.glassNavBarEnabled) {
+                UpchordSliderRow(
+                    title = stringResource(R.string.upchord_navbar_offset_title),
+                    valueLabel = "${settings.glassNavBarBottomOffsetDp} dp",
+                    value = settings.glassNavBarBottomOffsetDp.toFloat(),
+                    valueRange = 0f..64f,
+                    onValueChange = { prefs.setGlassNavBarBottomOffsetDp(it.roundToInt()) },
+                )
+            }
+
+            UpchordToggleRow(
+                title = stringResource(R.string.upchord_drawer_5col_title),
+                subtitle = stringResource(R.string.upchord_drawer_5col_desc),
+                checked = settings.drawerColumns == 5,
+                onCheckedChange = { prefs.setDrawerColumns(if (it) 5 else 4) },
+            )
+
+            if (settings.hiddenAppPackages.isNotEmpty()) {
+                UpchordToggleRow(
+                    title = stringResource(R.string.upchord_show_hidden_apps_title),
+                    subtitle = stringResource(R.string.upchord_show_hidden_apps_desc),
+                    checked = settings.showHiddenApps,
+                    onCheckedChange = prefs::setShowHiddenApps,
+                )
+                OutlinedButton(
+                    onClick = { prefs.clearHiddenApps() },
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                ) {
+                    Text(text = stringResource(R.string.upchord_unhide_all_apps))
+                }
             }
         }
 

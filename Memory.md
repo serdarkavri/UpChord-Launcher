@@ -13,3 +13,9 @@
 
 ## v1.0.2 — Otomatik Release APK
 - GitHub Actions akışı assembleLawnWithQuickstepGithubRelease ile otomatik Release APK üretecek şekilde güncellendi.
+
+## v2.0.0 — Tam UpChord Tasarım Dili (GlassNavBar, Liquid Glass Uygulama Çekmecesi, M3E+ & Hub)
+- **UpChord Yüzen Alt Sekme Çubuğu (`UpchordExperienceOverlay.kt`)**: UpChord uygulamasındaki `GlassNavBar` tasarım dili başlatıcıya taşındı; **Ana Sayfa**, **Uygulamalar**, **Ara (Spotlight)** ve **Stüdyo (Hub)** sekmeleri arasında akıcı yay animasyonlu Liquid Glass geçiş eklendi.
+- **Liquid Glass Uygulama Çekmecesi (`UpchordExperienceOverlay.kt`, `UpchordAppRepository.kt`)**: Yüksek kontrastlı buzlu koyu cam arka plan, M3E+ (Material 3 Expressive) büyük tipografi, otomatik kategori filtreleme (`Tümü`, `Medya`, `Sosyal`, `Araçlar`, `Oyunlar`), `A–Z / Yeni` sıralama, 4 veya 5 sütun ızgara, uzun basma ile **Sabitleme / Gizleme / Uygulama Bilgisi** cam menüsü ve sabitlenen uygulamalar rafı eklendi.
+- **Spotlight Arama ve Stüdyo Kontrol Merkezi (`UpchordExperienceOverlay.kt`)**: Anında uygulama, UpChord Müzik ve web araması; Stüdyo sekmesinde canlı UpChord medya kartı, 4 adet M3E+ tema ön ayarı (`M3E+ Cam`, `Obsidyen Pro`, `UpChord Kızılı`, `Albüm`), hızlı sistem kısayolları (Wi-Fi, Bluetooth, Ekran, Ses) ve tek dokunuşlu başlatıcı anahtarları eklendi.
+- **Dinamik Ada & Stüdyo İyileştirmeleri (`UpchordDynamicIslandOverlay.kt`, `UpchordStudioPreferences.kt`, `UpchordPrefs.kt`)**: Smartspace çakışmasını önlemek için **Dinamik Ada Üst Boşluğu (`0–48 dp`)**, alt sekme çubuğu boşluğu, 5 sütunlu çekmece ve gizli uygulama yönetimi ayarları eklendi (Türkçe + İngilizce).

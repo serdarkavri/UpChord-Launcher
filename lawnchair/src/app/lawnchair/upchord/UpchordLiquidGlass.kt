@@ -17,13 +17,67 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 object UpchordDesignTokens {
     val AccentRed = Color(0xFFFA2D48)
+    val AccentCrimson = Color(0xFFFF375F)
+    val AccentIndigo = Color(0xFF7B9CFF)
     val GlassDarkBase = Color(0xFF121218)
     val GlassLightBase = Color(0xFFF6F6FA)
     val ObsidianBase = Color(0xFF07070A)
+
+    // Material 3 Expressive (M3E+) Typography Tokens
+    val DisplayTitleStyle = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.ExtraBold,
+        fontSize = 26.sp,
+        lineHeight = 30.sp,
+        letterSpacing = (-0.6).sp,
+    )
+
+    val SectionTitleStyle = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Bold,
+        fontSize = 14.sp,
+        lineHeight = 18.sp,
+        letterSpacing = (-0.15).sp,
+    )
+
+    val ChipLabelStyle = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.15.sp,
+    )
+
+    val AppLabelStyle = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Medium,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
+        letterSpacing = 0.1.sp,
+    )
+
+    val CaptionStyle = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.1.sp,
+    )
+
+    fun resolveAccentColor(preset: Int, albumColor: Color): Color = when (preset) {
+        UpchordSettings.THEME_OBSIDIAN_PRO -> AccentIndigo
+        UpchordSettings.THEME_UPCHORD_CRIMSON -> AccentCrimson
+        UpchordSettings.THEME_ADAPTIVE_ALBUM -> albumColor
+        else -> AccentRed
+    }
 }
 
 fun Modifier.upchordLiquidGlass(
