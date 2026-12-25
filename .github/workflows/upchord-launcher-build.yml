@@ -18,10 +18,10 @@ jobs:
           distribution: 'zulu'
           java-version: 21
       - uses: gradle/actions/setup-gradle@v6
-      - name: Build Debug APK
-        run: ./gradlew assembleLawnWithQuickstepGithubDebug --no-daemon
+      - name: Build Release APK
+        run: ./gradlew assembleLawnWithQuickstepGithubRelease --no-daemon
       - name: Upload UpChord Launcher APK
         uses: actions/upload-artifact@v7
         with:
-          name: UpChordLauncher-Debug-APK
+          name: UpChordLauncher-Release-APK
           path: build/outputs/apk/**/*.apk

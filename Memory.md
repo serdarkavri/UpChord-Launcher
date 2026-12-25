@@ -10,3 +10,6 @@
 ## v1.0.1 — AAPT2 Türkçe String ve CI Derleme Düzeltmesi
 - **Türkçe Kaynak Düzeltmesi (`lawnchair/res/values-tr/strings.xml`)**: AAPT2 derleme hatasına yol açan kaçışsız kesme işaretleri (`UpChord Dinamik Ada\'nın`, `UpChord\'u Aç`) düzeltildi.
 - **GitHub Actions Güncellemesi (`.github/workflows/upchord-launcher-build.yml`)**: Node.js 20 ve `setup-java@v4` kullanım dışı uyarılarını gidermek için `actions/checkout@v7`, `actions/setup-java@v6`, `gradle/actions/setup-gradle@v6` ve `actions/upload-artifact@v7` sürümlerine geçildi.
+
+## v1.0.2 — Otomatik Release APK
+- GitHub Actions akışı assembleLawnWithQuickstepGithubRelease ile otomatik Release APK üretecek şekilde güncellendi.
